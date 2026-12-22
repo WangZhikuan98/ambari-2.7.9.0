@@ -1,0 +1,86 @@
+{
+  "USECURITY": {
+    "service": [],
+    "A01_LDAP_MASTER": [
+      {
+        "name": "A01_LDAP_MASTER",
+        "label": "LDAP Master Port Listen (389)",
+        "description": "Monitors if the LDAP Master service is listening on port 389",
+        "interval": 1,
+        "scope": "ANY",
+        "enabled": true,
+        "source": {
+          "type": "PORT",
+          "default_port": 389,
+          "reporting": {
+            "ok": {
+              "text": "TCP OK - {0:.3f}s response on port {1}"
+            },
+            "warning": {
+              "text": "TCP Response Slow - {0:.3f}s response on port {1}",
+              "value": 2.0
+            },
+            "critical": {
+              "text": "Connection Failed - Unable to reach port {1}",
+              "value": 5.0
+            }
+          }
+        }
+      }
+    ],
+    "A11_KDC_MASTER": [
+      {
+        "name": "A11_KDC_MASTER",
+        "label": "KDC Master Port Listen (88)",
+        "description": "Monitors if the KDC Master service is listening on port 88",
+        "interval": 1,
+        "scope": "ANY",
+        "enabled": true,
+        "source": {
+          "type": "PORT",
+          "default_port": 88,
+          "reporting": {
+            "ok": {
+              "text": "TCP OK - {0:.3f}s response on port {1}"
+            },
+            "warning": {
+              "text": "TCP Response Slow - {0:.3f}s response on port {1}",
+              "value": 2.0
+            },
+            "critical": {
+              "text": "Connection Failed - Unable to reach port {1}",
+              "value": 5.0
+            }
+          }
+        }
+      }
+    ],
+    "A12_KADMIN_MASTER": [
+      {
+        "name": "A12_KADMIN_MASTER",
+        "label": "KAdmin Master Port Listen (749)",
+        "description": "Monitors if the KAdmin Master service is listening on port 749",
+        "interval": 1,
+        "scope": "ANY",
+        "enabled": true,
+        "source": {
+          "type": "PORT",
+          "default_port": 749,
+          "reporting": {
+            "ok": {
+              "text": "TCP OK - {0:.3f}s response on port {1}"
+            },
+            "warning": {
+              "text": "TCP Response Slow - {0:.3f}s response on port {1}",
+              "value": 2.0
+            },
+            "critical": {
+              "text": "Connection Failed - Unable to reach port {1}",
+              "value": 5.0
+            }
+          }
+        }
+      }
+    ]
+  }
+}

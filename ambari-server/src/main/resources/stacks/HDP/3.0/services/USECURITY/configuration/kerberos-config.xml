@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+  <property>
+    <name>realm</name>
+    <display-name>realm</display-name>
+    <description>Kerberos 默认域定义</description>
+    <value>rdmt2.com</value>
+    <required>true</required>
+  </property>
+
+  <property>
+    <name>kdc_master_key</name>
+    <display-name>Kerberos Database password</display-name>
+    <description>KDCPASSWORD</description>
+    <value></value>
+    <value-attributes>
+      <type>password</type>
+    </value-attributes>
+    <required>true</required>
+    <sensitive>true</sensitive>
+  </property>
+
+  <property>
+    <name>admin_pwd</name>
+    <display-name>admin/admin password</display-name>
+    <description>admin密码(建议使用复杂密码)</description>
+    <value></value>
+    <value-attributes>
+      <type>password</type>
+    </value-attributes>
+    <required>true</required>
+    <sensitive>true</sensitive>
+  </property>
+
+</configuration>

@@ -1,0 +1,81 @@
+{
+  "services": [
+    {
+      "name": "FLINK",
+      "identities": [
+        {
+          "name": "flink_smokeuser",
+          "reference": "/smokeuser"
+        },
+        {
+          "name": "flinkuser",
+          "principal": {
+            "value": "${flink-conf/flink_user}${principal_suffix}@${realm}",
+            "type" : "user",
+            "local_username" : "${flink-conf/flink_user}"
+          },
+          "keytab": {
+            "file": "${keytab_dir}/flink.headless.keytab",
+            "owner": {
+              "name": "${flink-conf/flink_user}",
+              "access": "r"
+            },
+            "group": {
+              "name": "${cluster-env/user_group}",
+              "access": ""
+            }
+          }
+        },
+        {
+          "name": "flink_service_keytab",
+          "principal": {
+            "value": "flink/_HOST@${realm}",
+            "type" : "service",
+            "configuration": "flink-conf/security.kerberos.login.principal",
+            "local_username" : "${flink-conf/flink_user}"
+          },
+          "keytab": {
+            "file": "${keytab_dir}/flink.service.keytab",
+            "owner": {
+              "name": "${flink-conf/flink_user}",
+              "access": "r"
+            },
+            "group": {
+              "name": "${cluster-env/user_group}",
+              "access": ""
+            },
+            "configuration": "flink-conf/security.kerberos.login.keytab"
+          }
+        }
+      ],
+      "configurations": [
+      ],
+      "components": [
+        {
+          "name": "FLINK_JOBHISTORYSERVER",
+          "identities": [
+            {
+              "name": "hdfs",
+              "reference": "/HDFS/NAMENODE/hdfs"
+            },
+            {
+              "name": "history_server_spnego",
+              "reference": "/spnego",
+              "principal": {
+                "configuration": "flink-conf/security.kerberos.login.principal"
+              },
+              "keytab": {
+                "configuration": "flink-conf/security.kerberos.login.keytab"
+              }
+            } 
+             
+          ]
+        },
+        {
+          "name": "FLINK_CLIENT"
+        } 
+        
+      ]
+    }
+  ]
+}

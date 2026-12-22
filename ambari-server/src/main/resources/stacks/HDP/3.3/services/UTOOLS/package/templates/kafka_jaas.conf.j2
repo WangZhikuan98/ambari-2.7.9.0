@@ -1,0 +1,12 @@
+KafkaClient {
+	com.sun.security.auth.module.Krb5LoginModule required
+	useKeyTab=true
+	useTicketCache=false
+	refreshKrb5Config=true
+	storeKey=true
+	doNotPrompt=true
+	isInitiator=true
+	debug=false
+	keyTab="{{kafka_security_keytab}}"
+	principal="{{kafka_security_principal}}";
+};

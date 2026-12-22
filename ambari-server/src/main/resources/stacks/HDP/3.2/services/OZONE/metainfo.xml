@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<!--
+   Licensed to the Apache Software Foundation (ASF) under one or more
+   contributor license agreements.  See the NOTICE file distributed with
+   this work for additional information regarding copyright ownership.
+   The ASF licenses this file to You under the Apache License, Version 2.0
+   (the "License"); you may not use this file except in compliance with
+   the License.  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<metainfo>
+    <schemaVersion>2.0</schemaVersion>
+    <services>
+        <service>
+            <name>OZONE</name>
+            <displayName>Ozone</displayName>
+            <comment>Ozone is a scalable, redundant, and distributed object store for Hadoop.This service is &lt;b&gt;Technical Preview&lt;/b&gt;.</comment>
+            <version>1.2.1</version>
+            <components>
+                <component>
+                    <name>OZONE_OM</name>
+                    <displayName>Ozone Manager</displayName>
+                    <category>MASTER</category>
+                    <cardinality>1-3</cardinality>
+                    <versionAdvertised>true</versionAdvertised>
+                    <rollingRestartSupported>true</rollingRestartSupported>
+                    <timelineAppid>ozonemanager</timelineAppid>
+                    <commandScript>
+                        <script>scripts/ozone_om.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1800</timeout>
+                    </commandScript>
+                    <customCommands>
+                        <customCommand>
+                            <name>HA</name>
+                            <commandScript>
+                                <script>scripts/ozone_om.py</script>
+                                <scriptType>PYTHON</scriptType>
+                                <timeout>1200</timeout>
+                            </commandScript>
+                            <hidden>true</hidden>
+                        </customCommand>
+                    </customCommands>
+                </component>
+                <component>
+                    <name>OZONE_SCM</name>
+                    <displayName>Storage Container Manager</displayName>
+                    <category>MASTER</category>
+                    <cardinality>1-3</cardinality>
+                    <versionAdvertised>true</versionAdvertised>
+                    <rollingRestartSupported>true</rollingRestartSupported>
+                    <timelineAppid>storagecontainermanager</timelineAppid>
+                    <commandScript>
+                        <script>scripts/ozone_scm.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1800</timeout>
+                    </commandScript>
+                    <customCommands>
+                        <customCommand>
+                            <name>HA</name>
+                            <commandScript>
+                                <script>scripts/ozone_scm.py</script>
+                                <scriptType>PYTHON</scriptType>
+                                <timeout>1200</timeout>
+                            </commandScript>
+                            <hidden>true</hidden>
+                        </customCommand>
+                    </customCommands>
+                </component>
+                <component>
+                    <name>OZONE_DATANODE</name>
+                    <displayName>Datanode</displayName>
+                    <category>SLAVE</category>
+                    <cardinality>1+</cardinality>
+                    <versionAdvertised>true</versionAdvertised>
+                    <rollingRestartSupported>true</rollingRestartSupported>
+                    <timelineAppid>hddsdatanode</timelineAppid>
+                    <commandScript>
+                        <script>scripts/ozone_datanode.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1800</timeout>
+                    </commandScript>
+                </component>
+                <component>
+                    <name>OZONE_RECON</name>
+                    <displayName>Recon Server</displayName>
+                    <category>MASTER</category>
+                    <cardinality>1-2</cardinality>
+                    <versionAdvertised>true</versionAdvertised>
+                    <rollingRestartSupported>true</rollingRestartSupported>
+                    <timelineAppid>recon</timelineAppid>
+                    <commandScript>
+                        <script>scripts/ozone_recon.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1800</timeout>
+                    </commandScript>
+                </component>
+                <component>
+                    <name>OZONE_S3G</name>
+                    <displayName>S3G Server</displayName>
+                    <category>MASTER</category>
+                    <cardinality>1-2</cardinality>
+                    <versionAdvertised>true</versionAdvertised>
+                    <rollingRestartSupported>true</rollingRestartSupported>
+                    <commandScript>
+                        <script>scripts/ozone_s3g.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1800</timeout>
+                    </commandScript>
+                </component>
+
+            </components>
+
+            <osSpecifics>
+                <osSpecific>
+                    <osFamily>any</osFamily>
+                    <packages>
+                        <package>
+                            <name>ozone_${stack_version}</name>
+                        </package>
+                        <package>
+                            <name>snappy</name>
+                        </package>
+                        <package>
+                            <name>snappy-devel</name>
+                        </package>
+                    </packages>
+                </osSpecific>
+            </osSpecifics>
+
+            <quickLinksConfigurations>
+                <quickLinksConfiguration>
+                    <fileName>quicklinks.json</fileName>
+                    <default>true</default>
+                </quickLinksConfiguration>
+            </quickLinksConfigurations>
+
+            <configuration-dependencies>
+                <config-type>ozone-site</config-type>
+                <config-type>ozone-env</config-type>
+                <config-type>ozone-core-site</config-type>
+                <config-type>ranger-ozone-plugin-properties</config-type>
+                <config-type>ranger-ozone-audit</config-type>
+                <config-type>ranger-ozone-policymgr-ssl</config-type>
+                <config-type>ranger-ozone-security</config-type>
+            </configuration-dependencies>
+            <restartRequiredAfterChange>true</restartRequiredAfterChange>
+<!--
+            <themes>
+                <theme>
+                    <fileName>theme.json</fileName>
+                    <default>true</default>
+                </theme>
+                <theme>
+                    <fileName>directories.json</fileName>
+                    <default>true</default>
+                </theme>
+            </themes>
+-->
+        </service>
+    </services>
+</metainfo>

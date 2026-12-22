@@ -1,0 +1,68 @@
+{
+  "services": [
+    {
+      "name": "UTOOLS",
+      "identities": [
+      ],
+      "configurations": [
+        {
+            "fsimage-env": {
+                "kafka.security.keytab": "${utools-env/utools_rootdir}/${utools-env/service.username}.keytab",
+                "kafka.security.principal": "${utools-env/service.username}@${realm}",
+                "kerberos_krb5_conf" : "${krb5-conf/content}",
+                "application.properties": "#OPEN KERBEROS\nspring.application.name=fs-image-app\nspring.kafka.bootstrap-servers={{kafka_brokers_string}}\nspring.kafka.properties.sasl.mechanism=GSSAPI\nspring.kafka.properties.sasl.kerberos.service.name=kafka\nspring.kafka.properties.jaas.enable=true\nspring.kafka.properties.security.protocol=SASL_PLAINTEXT\nkafka.security.auth.login.config={{fsimage_service_dir}}/conf/kafka_jaas.conf\nkafka.security.krb5.conf={{utools_rootdir}}/krb5.conf\nkafka.security.keytab={{kafka_security_keytab}}\nkafka.security.principal={{kafka_security_principal}}\nspring.kafka.producer.retries=0\nspring.kafka.producer.acks=0\nspring.kafka.producer.bootstrap-servers={{kafka_brokers_string}}\nspring.kafka.producer.properties.sasl.mechanism=GSSAPI\nspring.kafka.producer.properties.sasl.kerberos.service.name=kafka\nspring.kafka.producer.properties.jaas.enable=true\nspring.kafka.producer.properties.security.protocol=SASL_PLAINTEXT\nbdp.hadoop.filesystem.image.kafka.topic.file=bdp_fs_image_file\nbdp.hadoop.filesystem.image.kafka.topic.dir=bdp_fs_image_dir\n#namenode\nbdp.hadoop.filesystem.image.dir={{bdp_hadoop_filesystem_image_dir}}/current\n##t1/data/hdfs/namenode/current\n#clustername\nwds.bdp.pplus.name={{wds_bdp_pplus_name}}-P+\n#shouldchecknamenodestatusineachrun\nbdp.fsimage.check.nn.status=true\n#current namenode ip\nbdp.hadoop.nn.ip={{hostname}}\nbdp.hadoop.keytab.username={{service_user}}\nbdp.hadoop.keytab.path={{kafka_security_keytab}}\nbdp.hadoop.krb5.path={{utools_rootdir}}/krb5.conf\n#hive\nbdp.hive.base.managed.dir={{hive_metastore_warehouse_dir}}/\nbdp.hive.base.external.dir={{hive_metastore_warehouse_external_dir}}/\n#P+service\nbdp.hive.tenant.map.url=http://{{bdp_hive_tenant_map_url}}:{{url_port}}/api/rest_j/v1/bdp/fileanalysis/external/getHiveDbInfoList\nbdp.hive.tenant.map.header.token={{header_token}}\nbdp.hive.tenant.map.header.system.name={{header_system_name}}\n#log\nlogging.config={{fsimage_service_dir}}/conf/logback.xml\n#min time period\nbdp.fsimage.parse.interval.min.second=7200\n#nthread\nbdp.fsimage.thread.num=128\n#clickhouse datasource\nbdp.clickhouse.machine.core.num=16\nspring.mybatis.datasource.driver-class-name=ru.yandex.clickhouse.ClickHouseDriver\nspring.mybatis.datasource.url=jdbc:clickhouse://{{clickhouse_server_hosts}}:8123/default\nspring.mybatis.datasource.username=default\nspring.mybatis.datasource.password=IIo8vj/shz5jtiQP3hZSLQ==\n#ratio threshold percent\nbdp.fsimage.load.threshold.ratio.percent=99\n#mapper\nmybatis.mapper-locations=classpath*:/mapper/*.xml\n#number of samples to keep\nbdp.fsimage.num.samples.to.keep=4"
+            }
+        }
+      ],
+      "components": [
+        {
+          "name": "FSIMAGE_SERVER",
+          "identities": [
+            {
+              "name": "fsimage",
+              "principal": {
+                "value": "${utools-env/service.username}@${realm}",
+                "local_username": "${utools-env/service.username}"
+              },
+              "keytab": {
+                "file": "${utools-env/utools_rootdir}/${utools-env/service.username}.keytab",
+                "owner": {
+                  "name": "${utools-env/service.username}",
+                  "access": "r"
+                },
+                "group": {
+                  "name": "${utools-env/service.group}",
+                  "access": "r"
+                }
+              }
+            }      
+          ]
+        },
+        {
+          "name": "RANGER_AUDIT_LOADER",
+          "identities": [
+            {
+              "name": "ranger_audit_loader",
+              "principal": {
+                "value": "${utools-env/service.username}@${realm}",
+                "local_username": "${utools-env/service.username}"
+              },
+              "keytab": {
+                "file": "${utools-env/utools_rootdir}/${utools-env/service.username}.keytab",
+                "owner": {
+                  "name": "${utools-env/service.username}",
+                  "access": "r"
+                },
+                "group": {
+                  "name": "${utools-env/service.group}",
+                  "access": "r"
+                }
+              }
+            }      
+          ]       
+
+        }
+      ]
+    }
+  ]
+}

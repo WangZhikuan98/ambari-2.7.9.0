@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<metainfo>
+  <schemaVersion>2.0</schemaVersion>
+
+  <services>
+    <service>
+      <name>USECURITY</name>
+      <displayName>USecurity</displayName>
+      <comment>High Availability LDAP and Kerberos Service</comment>
+      <version>1.0.1-3.0</version>
+
+      <components>
+        <!-- ==================== LDAP MASTER COMPONENT ==================== -->
+        <component>
+          <name>A01_LDAP_MASTER</name>
+          <displayName>LDAP Master</displayName>
+          <category>MASTER</category>
+
+          <!-- 关键配置：只能选两个主机 严格2节点-->
+          <cardinality>2</cardinality>
+
+          <!-- 主机选择验证 必须是不同主机上 -->
+          <placementPolicy>
+            <mustBeOnDifferentHosts>true</mustBeOnDifferentHosts>
+          </placementPolicy>
+
+          <commandScript>
+            <script>scripts/ldap_server_install.py</script>
+            <scriptType>PYTHON</scriptType>
+          </commandScript>
+          <customCommands>
+            <customCommand>
+                <name>distribute_certificate</name>
+                <background>true</background>
+                <commandScript>
+                    <script>scripts/ldap_server_install.py</script>
+                    <scriptType>PYTHON</scriptType>
+                </commandScript>
+            </customCommand>
+          </customCommands>
+        </component>
+
+        <!-- ==================== KDC MASTER COMPONENT ==================== -->
+        <component>
+          <name>A11_KDC_MASTER</name>
+          <displayName>Krb5kdc Master</displayName>
+          <category>MASTER</category>
+          <!-- 必须部署在2个不同节点上 -->
+          <cardinality>2</cardinality>
+          <placementPolicy>
+            <mustBeOnDifferentHosts>true</mustBeOnDifferentHosts>
+          </placementPolicy>
+
+          <commandScript>
+            <script>scripts/kdc_server_install.py</script>
+            <scriptType>PYTHON</scriptType>
+          </commandScript>
+        </component>
+
+        <!-- ==================== KDC MASTER COMPONENT ==================== -->
+        <component>
+          <name>A12_KADMIN_MASTER</name>
+          <displayName>KAdmin Master</displayName>
+          <category>MASTER</category>
+          <!-- 必须部署在2个不同节点上 -->
+          <cardinality>2</cardinality>
+          <placementPolicy>
+            <mustBeOnDifferentHosts>true</mustBeOnDifferentHosts>
+          </placementPolicy>
+
+          <commandScript>
+            <script>scripts/kadmin_server_install.py</script>
+            <scriptType>PYTHON</scriptType>
+          </commandScript>
+        </component>
+
+        <!-- ==================== SSSD CLIENT COMPONENT ==================== -->
+        <component>
+          <name>A21_SSSD_CLIENT</name>
+          <displayName>SSSD Client</displayName>
+          <category>CLIENT</category>
+          <cardinality>1+</cardinality>
+          <commandScript>
+            <script>scripts/sssd_client_install.py</script>
+            <scriptType>PYTHON</scriptType>
+          </commandScript>
+        </component>
+
+      </components>
+
+      <configuration-dependencies>
+        <config-type>ldap-config</config-type>
+        <config-type>kerberos-config</config-type>
+        <config-type>sssd-config</config-type>
+      </configuration-dependencies>
+
+    </service>
+  </services>
+</metainfo>

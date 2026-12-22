@@ -1,0 +1,33 @@
+{
+  "name": "default",
+  "description": "default quick links configuration",
+  "configuration": {
+    "protocol":
+    {
+      "type":"https",
+      "checks":[
+        {
+          "property":"ssl_enable",
+          "desired":"true",
+          "site":"tez-env"
+        }
+      ]
+    },
+
+    "links": [
+      {
+        "name": "tezui",
+        "label": "TezUI",
+        "requires_user_name": "false",
+        "component_name": "TEZUI_SERVER",
+        "url":"%@://%@:%@/tez-ui",
+        "port":{
+          "http_property": "hue.server.port",
+          "http_default_port": "9188",
+          "regex": "^(\\d+)$",
+          "site": "tez-env"
+        }
+      }
+    ]
+  }
+}

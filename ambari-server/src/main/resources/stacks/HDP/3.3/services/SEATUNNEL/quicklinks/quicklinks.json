@@ -1,0 +1,21 @@
+{
+  "name": "default",
+  "description": "default quick links configuration",
+  "configuration": {
+    "links": [
+      {
+        "name": "Seatunnel_WEB_UI",
+        "label": "Seatunnel Web UI",
+        "requires_user_name": "false",
+        "component_name": "SEATUNNEL_WEB",
+        "url":"%@://%@:%@",
+        "port":{
+          "http_property": "seatunnel.web.port",
+          "http_default_port": "8801",
+          "regex": "^(\\d+)$",
+          "site": "seatunnel-web-application"
+        }
+      }
+    ]
+  }
+}

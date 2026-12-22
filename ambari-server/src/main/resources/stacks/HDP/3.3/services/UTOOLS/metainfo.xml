@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<metainfo>
+  <schemaVersion>2.0</schemaVersion>
+  <services>
+    <service>
+      <name>UTOOLS</name>
+      <displayName>UTools</displayName>
+      <comment>UDZ self-developed tools</comment>
+      <version>1.0.0</version>
+      <components>
+
+        <component>
+          <name>FSIMAGE_SERVER</name>
+          <displayName>Fsimage Server</displayName>
+          <category>MASTER</category>
+          <cardinality>2</cardinality>
+          <versionAdvertised>true</versionAdvertised>
+          <rollingRestartSupported>true</rollingRestartSupported>
+          <commandScript>
+            <script>scripts/fsimage_server.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>1200</timeout>
+          </commandScript>
+        </component>
+
+        <component>
+          <name>HDFS2S3</name>
+          <displayName>HDFS2S3</displayName>
+          <category>SLAVE</category>
+          <cardinality>2</cardinality>
+          <versionAdvertised>true</versionAdvertised>
+          <rollingRestartSupported>true</rollingRestartSupported>
+          <commandScript>
+            <script>scripts/hdfs2s3_server.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>1200</timeout>
+          </commandScript>
+        </component>
+
+        <component>
+          <name>RANGER_AUDIT_LOADER</name>
+          <displayName>RANGER AUDIT LOADER</displayName>
+          <category>SLAVE</category>
+          <cardinality>1</cardinality>
+          <versionAdvertised>true</versionAdvertised>
+          <rollingRestartSupported>true</rollingRestartSupported>
+          <commandScript>
+            <script>scripts/ranger_audit_loader_server.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>1200</timeout>
+          </commandScript>
+        </component>
+
+        <component>
+          <name>HADOOP_MONITOR_CLIENT</name>
+          <displayName>Hadoop Monitor Client</displayName>
+          <category>CLIENT</category>
+          <cardinality>1+</cardinality>
+          <versionAdvertised>true</versionAdvertised>
+          <commandScript>
+            <script>scripts/hadoop_monitor_client.py</script>
+            <scriptType>PYTHON</scriptType>
+          </commandScript>
+          <configuration-dependencies>
+            <config-type>hadoop_monitor_site</config-type>
+          </configuration-dependencies>
+          <restartRequiredAfterChange>true</restartRequiredAfterChange>
+        </component>
+
+      </components>
+
+    
+      <requiredServices>
+        <service>HDFS</service>
+        <service>CLICKHOUSE</service>
+      </requiredServices>
+	  
+      <configuration-dependencies>
+        <config-type>utools-env</config-type>
+        <config-type>hdfs2s3-env</config-type>
+        <config-type>fsimage-env</config-type>
+        <config-type>ranger-audit-loader-env</config-type>
+        <config-type>hadoop_monitor_site</config-type>
+      </configuration-dependencies>
+	  
+      <osSpecifics>
+        <osSpecific>
+          <osFamily>any</osFamily>
+          <packages>
+            <package>
+              <name>fsimage_3_3_2_0_001</name>
+            </package>
+            <package>
+              <name>hdfs2s3_3_3_2_0_001</name>
+            </package>
+            <package>
+              <name>rangerauditloader_3_3_2_0_001</name>
+            </package>
+            <package>
+              <name>hadoop_monitor_${stack_version}</name>
+            </package>
+          </packages>
+        </osSpecific>
+      </osSpecifics>
+
+    </service>
+  </services>
+</metainfo>

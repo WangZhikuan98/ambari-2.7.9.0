@@ -1,0 +1,100 @@
+<!--
+  ~ Licensed to the Apache Software Foundation (ASF) under one or more
+  ~ contributor license agreements.  See the NOTICE file distributed with
+  ~ this work for additional information regarding copyright ownership.
+  ~ The ASF licenses this file to You under the Apache License, Version 2.0
+  ~ (the "License"); you may not use this file except in compliance with
+  ~ the License.  You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<configuration>
+    <property>
+                <name>seatunnel.engine.backup-count</name>
+                <value>1</value>
+                <on-ambari-upgrade add="true"/>
+        </property>
+    <property>
+                <name>seatunnel.slot-service.dynamic-slot</name>
+                <value>true</value>
+                <on-ambari-upgrade add="true"/>
+        </property>
+    <property>
+                <name>seatunnel.slot-service.slot-num</name>
+                <value>20</value>
+                <on-ambari-upgrade add="true"/>
+        </property>
+        <property>
+                <name>content</name>
+                <display-name>seatunnel.yaml</display-name>
+                <description>Seatunnel seatunnel.yaml</description>
+                <value>#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+seatunnel:
+  engine:
+    history-job-expire-minutes: 1440                                                                    
+    backup-count: {{seatunnel_engine_backup_count}}
+    queue-type: blockingqueue
+    print-execution-info-interval: 60
+    print-job-metrics-info-interval: 60
+    classloader-cache-mode: false
+    slot-service:
+      dynamic-slot: {{seatunnel_slot_service_dynamic_slot}}
+          {% if not seatunnel_slot_service_dynamic_slot %}
+          slot-num: {{seatunnel_slot_service_slot_num}} {% endif %} 
+    checkpoint:
+      interval: 10000
+      timeout: 60000
+      max-concurrent: 5
+      tolerable-failure: 2
+      storage:
+        type: hdfs
+        max-retained: 3
+        plugin-config:
+          namespace: {{seatunnel_fs_hdfs_path}}/checkpoint/ #It must end with a '/'.
+          storage.type: hdfs
+          fs.defaultFS: {{seatunnel_fs_defaultFS}} # Ensure that the directory has written permission {% if security_enabled %}
+          kerberosPrincipal: {{seatunnel_principal_name}}
+          kerberosKeytabFilePath: {{seatunnel_user_keytab}}
+          seatunnel.hadoop.dfs.nameservices: {{dfs_ha_nameservices}}
+          seatunnel.hadoop.dfs.ha.namenodes.{{dfs_ha_nameservices}}: {{dfs_ha_namenode_ids}}
+          seatunnel.hadoop.dfs.namenode.rpc-address.{{dfs_ha_nameservices}}.{{dfs_ha_namemodes_ids_list[0]}}: {{namenode_rpcaddress_nn1}}
+          seatunnel.hadoop.dfs.namenode.rpc-address.{{dfs_ha_nameservices}}.{{dfs_ha_namemodes_ids_list[1]}}: {{namenode_rpcaddress_nn2}}
+          seatunnel.hadoop.dfs.client.failover.proxy.provider.usdp-bing: org.apache.hadoop.hdfs.server.namenode.ha.ConfiguredFailoverProxyProvider
+          seatunnel.hadoop.dfs.namenode.kerberos.principal: {{dfs_namenode_kerberos_principal}}
+          seatunnel.hadoop.dfs.datanode.kerberos.principal: {{dfs_datanode_kerberos_principal}}
+          seatunnel.hadoop.rpc.protection: authentication
+          hdfs_site_path: /etc/hadoop/conf/hdfs-site.xml
+          {% endif %}
+
+                </value>
+    <value-attributes>
+                        <type>content</type>
+                        <empty-value-valid>false</empty-value-valid>
+                        <show-property-name>false</show-property-name>
+                </value-attributes>
+                <on-ambari-upgrade add="true"/>
+        </property>
+</configuration>
+

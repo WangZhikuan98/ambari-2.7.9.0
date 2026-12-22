@@ -1,0 +1,83 @@
+{
+  "name": "default",
+  "description": "default quick links configuration",
+  "configuration": {
+    "protocol":
+    {
+      "type":"https",
+      "checks":[
+        {
+          "property":"ozone.http.policy",
+          "desired":"HTTPS_ONLY",
+          "site":"ozone-site"
+        }
+      ]
+    },
+
+    "links": [
+      {
+        "name": "ozone_scm_ui",
+        "label": "Ozone Scm UI",
+        "component_name": "OZONE_SCM",
+        "url":"%@://%@:%@",
+        "requires_user_name": "false",
+        "port":{
+          "http_property": "ozone.scm.http-address",
+          "http_default_port": "9876",
+          "https_property": "ozone.scm.https-address",
+          "https_default_port": "9877",
+          "regex": "\\w*:(\\d+)",
+          "site": "ozone-site"
+        }
+      },
+      {
+        "name": "ozone_om_ui",
+        "label": "Ozone OM UI",
+        "component_name": "OZONE_OM",
+        "url":"%@://%@:%@",
+        "requires_user_name": "false",
+        "port":{
+          "http_property": "ozone.om.http-address",
+          "http_default_port": "9874",
+          "https_property": "ozone.om.https-address",
+          "https_default_port": "9875",
+          "regex": "\\w*:(\\d+)",
+          "site": "ozone-site"
+        }
+      },
+      {
+        "name": "ozone_recon_ui",
+        "label": "Ozone Recon UI",
+        "component_name": "OZONE_RECON",
+        "url":"%@://%@:%@",
+        "requires_user_name": "false",
+        "port":{
+          "http_property": "ozone.recon.http-address",
+          "http_default_port": "9888",
+          "https_property": "ozone.recon.https-address",
+          "https_default_port": "9889",
+          "regex": "\\w*:(\\d+)",
+          "site": "ozone-site"
+        }
+      },
+      {
+        "name": "ozone_s3g",
+        "label": "Ozone S3G",
+        "component_name": "OZONE_S3G",
+        "url":"%@://%@:%@",
+        "requires_user_name": "false",
+        "port":{
+          "http_property": "ozone.s3g.http-address",
+          "http_default_port": "9878",
+          "https_property": "ozone.s3g.https-address",
+          "https_default_port": "9879",
+          "regex": "\\w*:(\\d+)",
+          "site": "ozone-site"
+        }
+      }
+       
+       
+   
+    ]
+  }
+}

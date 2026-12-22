@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+  <!--  <property>-->
+  <!--    <name>country_name</name>-->
+  <!--    <display-name>Country Name</display-name>-->
+  <!--    <description>Country Name (2 letter code) [XX]: CN</description>-->
+  <!--    <value>CN</value>-->
+  <!--    <required>true</required>-->
+  <!--  </property>-->
+
+  <!--  <property>-->
+  <!--    <name>state_province_name</name>-->
+  <!--    <display-name>State or Province Name</display-name>-->
+  <!--    <description>State or Province Name (full name) []: Beijing</description>-->
+  <!--    <value>Beijing</value>-->
+  <!--    <required>true</required>-->
+  <!--  </property>-->
+
+  <!--  <property>-->
+  <!--    <name>locality_name</name>-->
+  <!--    <display-name>Locality Name</display-name>-->
+  <!--    <description>Locality Name (eg, city) [Default City]: Beijing</description>-->
+  <!--    <value>Beijing</value>-->
+  <!--    <required>true</required>-->
+  <!--  </property>-->
+
+  <!--  <property>-->
+  <!--    <name>organization_name</name>-->
+  <!--    <display-name>Organization Name</display-name>-->
+  <!--    <description>Organization Name (eg, company) [Default Company Ltd]: PSBC</description>-->
+  <!--    <value>PSBC</value>-->
+  <!--    <required>true</required>-->
+  <!--  </property>-->
+
+  <!--  <property>-->
+  <!--    <name>organizational_unit_name</name>-->
+  <!--    <display-name>Organizational Unit Name</display-name>-->
+  <!--    <description>Organizational Unit Name (eg, section) []: BDP</description>-->
+  <!--    <value>BDP</value>-->
+  <!--    <required>true</required>-->
+  <!--  </property>-->
+
+  <!--  <property>-->
+  <!--    <name>ca_key_passphrase</name>-->
+  <!--    <display-name>Passphrase for ca.key</display-name>-->
+  <!--    <description>Passphrase for ca.key: Cakeypasswd!</description>-->
+  <!--    <value>Cakeypasswd!</value>-->
+  <!--    <required>true</required>-->
+  <!--  </property>-->
+
+  <!--  <property>-->
+  <!--    <name>certificate_validity</name>-->
+  <!--    <display-name>Certificate validity</display-name>-->
+  <!--    <description>证书有效期 default: 3650</description>-->
+  <!--    <value>3650</value>-->
+  <!--    <required>true</required>-->
+  <!--  </property>-->
+
+</configuration>

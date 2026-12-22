@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<configuration>
+  
+  <property>
+    <name>clickhouse_user</name>
+    <display-name>Clickhouse User</display-name>
+    <value>appbdp</value>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+      <overridable>false</overridable> 
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>clickhouse_group</name>
+    <value>appbdp</value>
+    <display-name>ClickHouse Group</display-name>
+    <value-attributes>
+      <editable-only-at-install>true</editable-only-at-install>
+      <overridable>false</overridable>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>  
+
+  <property>
+    <name>clickhouse.conf.dir</name>
+    <value>/app/appbdp/clickhouse/usr/bin</value>
+    <description/>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <!-- <property>
+    <name>clickhouse.log.dir</name>
+    <value>/app/bdp/clickhouse/usr/bin</value>
+    <description/>
+    <on-ambari-upgrade add="true"/>
+  </property> -->
+
+  <property>
+    <name>sasl_kerberos_keytab</name>
+    <value></value>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid> 
+    </value-attributes>
+    <description/>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  
+  <property>
+    <name>sasl_kerberos_principal</name>
+    <value></value>
+    <description/>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid> 
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>tcp_port</name>
+    <value>9999</value>
+    <description/>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+	<name>content</name>
+	<display-name>config.xml</display-name>
+	<description>config.xml</description>
+	<value><![CDATA[<clickhouse>
+  <logger>
+    <level>trace</level>
+    <log>./clickhouse-server.log</log>
+    <errorlog>./clickhouse-server.err.log</errorlog>
+    <size>1000M</size>
+    <count>8</count>
+  </logger>
+  <http_port>8123</http_port>
+  <tcp_port>{{tcp_port}}</tcp_port>
+  <mysql_port>9004</mysql_port>
+  <path>./</path>
+  <mlock_executable>true</mlock_executable>
+  <mark_cache_size>4294967296</mark_cache_size>
+  <listen_host>::</listen_host>
+  <users>
+    <default>
+      <password_sha256_hex>834b708ef7eb951615962ff98474917b5de51ab71004286e56a36f2311da8255</password_sha256_hex>
+      <networks incl="networks" replace="replace">
+         <ip>::/0</ip>
+      </networks>
+      <profile>default</profile>
+      <quota>default</quota>
+      <access_management>1</access_management>
+    </default>
+  </users>
+  <profiles>
+    <default/>
+  </profiles>
+  <quotas>
+    <default/>
+  </quotas>
+  <kafka>
+    <security_protocol>SASL_PLAINTEXT</security_protocol>
+    <sasl_kerberos_keytab>{{sasl_kerberos_keytab}}</sasl_kerberos_keytab>
+    <sasl_kerberos_principal>{{sasl_kerberos_principal}}</sasl_kerberos_principal>
+    <sasl_kerberos_service_name>kafka</sasl_kerberos_service_name>
+  </kafka>
+</clickhouse>
+ ]]></value>
+    <value-attributes>
+		<type>content</type>
+		<empty-value-valid>false</empty-value-valid>
+	</value-attributes>
+	<on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

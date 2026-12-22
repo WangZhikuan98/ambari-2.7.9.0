@@ -1,0 +1,190 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<configuration>
+
+    <property>
+        <name>fsimage_service_dir</name>
+        <display-name>fsimage_service_dir</display-name>
+        <value>/app/appbdp/fsimage</value>
+        <value-attributes>
+            <type>directory</type>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>wds.bdp.pplus.name</name>
+        <display-name>P+ cluster Name</display-name>
+        <value></value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>bdp.hive.tenant.map.url</name>
+        <description>External Interfaces Provided by P+</description>
+        <display-name>P+ Address</display-name>
+        <value>{{P+ address}}.psbc.com</value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>url.port</name>
+        <display-name>P+ Port</display-name>
+        <value>9080</value>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>bdp.hive.tenant.map.header.token</name>
+        <display-name>P+ Token</display-name>
+        <value>j+x6x4+xlxvHt316LReU8w==</value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>bdp.hive.tenant.map.header.system.name</name>
+        <display-name>P+ Token System Name</display-name>
+        <value>fss</value>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <!-- <property>
+        <name>spring.mybatis.datasource.url</name>
+        <value></value>
+        <description>Connection String for ClickHouse Database</description>
+        <on-ambari-upgrade add="true"/>
+    </property> -->
+
+    <!-- <property>
+        <name>kafka.security.auth.login.config</name>
+        <value>/app/bdp/fsimage-kerberos/conf/kafka_ods_jaas.conf</value>
+        <description>Storage Path of kafka_ods_jass.conf File</description>
+        <on-ambari-upgrade add="true"/>
+    </property> -->
+
+
+    <property>
+        <name>fsimage_pid_dir</name>
+        <value>/var/run/fsimage</value>
+        <on-ambari-upgrade add="true"/>
+        <value-attributes>
+            <type>directory</type>
+            <editable-only-at-install>true</editable-only-at-install>
+            <overridable>false</overridable> 
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>kafka.security.principal</name>
+        <value></value>
+        <description>Principal Name of Fsimage</description>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+    
+    <property>
+        <name>kafka.security.keytab</name>
+        <value></value>
+        <description>Keytab Name of Fsimage</description>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid> 
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>kerberos_krb5_conf</name>
+        <value></value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid>
+            <visible>false</visible> 
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <!-- <property>
+        <name>fsimage.security.authentication</name>
+        <value>noauthen</value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property> -->
+
+    <property>
+        <name>bdp.hadoop.nn.status.url</name>
+        <display-name>Namenode Status URL</display-name>
+        <value>/jmx?qry=Hadoop:service=NameNode,name=NameNodeStatus</value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>application.properties</name>
+        <display-name>application.properties</display-name>
+        <value><![CDATA[# NO AUTHENTICATION
+spring.application.name=fs-image-no-authentication
+spring.kafka.bootstrap-servers={{kafka_brokers_string}}
+spring.kafka.security.protocol=PLAINTEXT
+spring.kafka.producer.retries=0
+spring.kafka.producer.acks=0
+bdp.hadoop.filesystem.image.kafka.topic.file=bdp_fs_image_file
+bdp.hadoop.filesystem.image.kafka.topic.dir=bdp_fs_image_dir
+#namenode
+bdp.hadoop.filesystem.image.dir={{bdp_hadoop_filesystem_image_dir}}/current
+##t1/data/hdfs/namenode/current
+#cluster name
+wds.bdp.pplus.name={{wds_bdp_pplus_name}}-P+
+#shouldchecknamenodestatusineachrun
+bdp.fsimage.check.nn.status=true
+#current namenode ip
+bdp.hadoop.nn.ip={{hostname}}
+bdp.hadoop.nn.status.port=50070
+bdp.hadoop.nn.status.url={{bdp_hadoop_nn_status_url}}
+#hive
+bdp.hive.base.managed.dir={{hive_metastore_warehouse_dir}}/
+bdp.hive.base.external.dir={{hive_metastore_warehouse_external_dir}}/
+#P+ service
+bdp.hive.tenant.map.url=http://{{bdp_hive_tenant_map_url}}:{{url_port}}/api/rest_j/v1/bdp/fileanalysis/external/getHiveDbInfoList
+bdp.hive.tenant.map.header.token={{header_token}}
+bdp.hive.tenant.map.header.system.name={{header_system_name}}
+#log
+logging.config={{fsimage_service_dir}}/conf/logback.xml
+#min time period
+bdp.fsimage.parse.interval.min.second=7200
+#nthread
+bdp.fsimage.thread.num=128
+#clickhouse datasource
+bdp.clickhouse.machine.core.num=8
+spring.mybatis.datasource.driver-class-name=ru.yandex.clickhouse.ClickHouseDriver
+spring.mybatis.datasource.url=jdbc:clickhouse://{{clickhouse_server_hosts}}:8123/default
+spring.mybatis.datasource.username=default
+spring.mybatis.datasource.password=IIo8vj/shz5jtiQP3hZSLQ==
+#ratio threshold percent
+bdp.fsimage.load.threshold.ratio.percent=99
+#mapper
+mybatis.mapper-locations=classpath*:/mapper/*.xml
+#number of samples to keep
+bdp.fsimage.num.samples.to.keep=4
+ ]]></value>
+        <value-attributes>
+            <type>content</type>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+</configuration>

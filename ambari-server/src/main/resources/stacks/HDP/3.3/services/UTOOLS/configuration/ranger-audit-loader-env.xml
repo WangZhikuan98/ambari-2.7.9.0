@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<configuration>
+
+    <property>
+        <name>rangerauditloader_service_dir</name>
+        <display-name>rangerauditloader_service_dir</display-name>
+        <value>/app/appbdp/rangerauditloader</value>
+        <value-attributes>
+            <type>directory</type>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>rangerauditloader_pid_dir</name>
+        <value>/var/run/rangerauditloader</value>
+        <on-ambari-upgrade add="true"/>
+        <value-attributes>
+            <type>directory</type>
+            <editable-only-at-install>true</editable-only-at-install>
+            <overridable>false</overridable> 
+        </value-attributes>
+    </property>
+
+    <property>
+        <name>rangerauditloader.application.properties</name>
+        <display-name>application.properties</display-name>
+        <value><![CDATA[#loadRangerAuditLog
+bdp.ranger.loader.check.interval.seconds=1800
+bdp.ranger.loader.check.hdfs.path=/ranger/audit
+bdp.ranger.loader.check.service.type.list=hiveServer2,sparkSql
+bdp.ranger.loader.check.login.core.site={{hadoop_conf_dir}}/core-site.xml
+bdp.ranger.loader.check.login.hdfs.site={{hadoop_conf_dir}}/hdfs-site.xml
+bdp.ranger.loader.check.login.keytab.path={{utools_rootdir}}/{{service_user}}.keytab
+bdp.ranger.loader.check.login.krb5.path={{utools_rootdir}}/krb5.conf
+bdp.ranger.loader.check.login.principal={{service_user}}
+spring.mybatis.datasource.driver-class-name=ru.yandex.clickhouse.ClickHouseDriver
+spring.mybatis.datasource.url=jdbc:clickhouse://{{clickhouse_server_hosts}}:8123/default
+spring.mybatis.datasource.username=default
+spring.mybatis.datasource.password=IIo8vj/shz5jtiQP3hZSLQ==
+mybatis.mapper-locations=classpath*:/mapper/*.xml
+logging.config={{rangerauditloader_service_dir}}/conf/logback.xml
+ ]]></value>
+        <value-attributes>
+            <type>content</type>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+</configuration>

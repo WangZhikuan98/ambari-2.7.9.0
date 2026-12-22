@@ -1,0 +1,144 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<configuration>
+
+    <property>
+        <name>hdfs2s3_service_dir</name>
+        <display-name>hdfs2s3_service_dir</display-name>
+        <value>/app/appbdp/hdfs2s3</value>
+        <value-attributes>
+            <type>directory</type>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>hdfs2s3_pid_dir</name>
+        <value>/var/run/hdfs2s3</value>
+        <on-ambari-upgrade add="true"/>
+        <value-attributes>
+            <type>directory</type>
+            <editable-only-at-install>true</editable-only-at-install>
+            <overridable>false</overridable> 
+        </value-attributes>
+    </property>
+
+
+    <property>
+        <name>wds.storage.s3.endpoint</name>
+        <value></value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid> 
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>wds.storage.s3.access.key</name>
+        <value></value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid> 
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>wds.storage.s3.secret.key</name>
+        <value></value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid> 
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>wds.storage.s3.bucket</name>
+        <value></value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid> 
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>wds.storage.s3.path</name>
+        <value></value>
+        <value-attributes>
+            <empty-value-valid>true</empty-value-valid> 
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+    <property>
+        <name>hdfs2s3.application.properties</name>
+        <display-name>application.properties</display-name>
+        <value><![CDATA[#spring.application.name=hdfs2object-storage
+wds.storage.s3.access.key={{wds_storage_s3_access_key}}
+wds.storage.s3.secret.key={{wds_storage_s3_secret_key}}
+#lfh3chx01.2021estest2.dos.psbc.com
+wds.storage.s3.endpoint={{wds_storage_s3_endpoint}}
+wds.storage.s3.region=US
+wds.storage.s3.bucket={{wds_storage_s3_bucket}}
+wds.storage.s3.path={{wds_storage_s3_path}}
+
+wds.storage.path.pageSize = 50000
+wds.storage.path.pageNumber = 1
+wds.storage.reserve.days=3
+wds.storage.path.queueSize = 100000
+wds.storage.producer.corePoolSize = 1
+wds.storage.producer.maxPoolSize = 2
+wds.storage.time1.consumer.corePoolSize = 3
+wds.storage.time1.consumer.maxPoolSize = 10
+wds.storage.time2.consumer.corePoolSize = 5
+wds.storage.time2.consumer.maxPoolSize = 30
+wds.storage.time3.consumer.corePoolSize = 5
+wds.storage.time3.consumer.maxPoolSize = 50
+wds.storage.delete.corePoolSize = 1
+wds.storage.delete.maxPoolSize = 5
+wds.storage.delete.days=10
+wds.storage.path.address=/tmp/
+wds.storage.report.path=/logs/report/
+
+spring.mybatis.datasource.driver-class-name=com.clickhouse.jdbc.ClickHouseDriver
+spring.mybatis.datasource.url=jdbc:clickhouse://{{clickhouse_server_hosts}}:8123/default?compress_algorithm=gzip&socket_timeout=60000
+spring.mybatis.datasource.username=default
+spring.mybatis.datasource.password=IIo8vj/shz5jtiQP3hZSLQ==
+spring.mybatis.datasource.connectionTimeout=300000
+spring.mybatis.datasource.idleTimeout=60000
+spring.mybatis.datasource.validationTimeout=60000
+spring.mybatis.datasource.maxLifetime=1800000
+spring.mybatis.datasource.maxPoolSize=100
+spring.mybatis.datasource.minIdle=5
+
+wds.storage.hadoop.cluster1.name={{wds_bdp_pplus_name}}
+wds.storage.hadoop.cluster1.sys.log.dir.prefix=/app-logs/[^/]+/[^/]+/[^/]+/$
+
+wds.bdp.hadoop.cluster1.krb5.path={{utools_rootdir}}/krb5.conf
+wds.bdp.hadoop.cluster1.hdfs.keytab={{utools_rootdir}}/{{service_user}}.keytab
+wds.bdp.hadoop.cluster1.core-site.path={{hadoop_conf_dir}}/core-site.xml
+wds.bdp.hadoop.cluster1.hdfs-site.path={{hadoop_conf_dir}}/hdfs-site.xml
+
+hadoop.home.dir=fss
+wds.bdp.hadoop.nn.ip={{hostname}}
+wds.bdp.hadoop.nn.username={{service_user}}
+
+cron.timer=0 30 19 * * ?
+delete.cron.timer=0 0 9 * * ?
+hdfs.cron.timer=0 10 8 * * ?
+time1.executor.cron.timer=0 01 20 * * ?
+time2.executor.cron.timer=0 01 8 * * ?
+time3.executor.cron.timer=0 01 13 * * ?
+hdfs.report.cron.timer = 0 20 8 * * ?
+wds.storage.delete.prefix={{wds_storage_s3_path}}/app-logs
+logging.config=classpath:log4j2.xml
+
+mybatis.mapper-locations=classpath:/com/psbc/bdp/hdfs2objectStorage/dao/mapper/*.xml
+ ]]></value>
+        <value-attributes>
+            <type>content</type>
+        </value-attributes>
+        <on-ambari-upgrade add="true"/>
+    </property>
+
+</configuration>

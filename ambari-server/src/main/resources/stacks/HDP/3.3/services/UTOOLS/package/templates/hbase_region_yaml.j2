@@ -1,0 +1,14 @@
+#
+httpServer:
+  authentication:
+    basic:
+      username: {{hm_username}}
+      password: {{hm_password}}
+rules:
+  - pattern: ".*numOpenConnections"
+  - pattern: ".*95th_percentile"
+  - pattern: ".*MemHeap.*"
+  - pattern: ".*numActiveHandler"
+  - pattern: ".*numCallsInGeneralQueue"
+  - pattern: ".*blockCacheBloomChunkHitCount"
+  - pattern: ".*updatesBlockedTime"

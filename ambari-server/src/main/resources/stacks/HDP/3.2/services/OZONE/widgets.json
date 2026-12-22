@@ -1,0 +1,636 @@
+{
+  "layouts": [
+    {
+      "layout_name": "default_ozone_dashboard",
+      "display_name": "Standard Ozone Dashboard",
+      "section_name": "OZONE_SUMMARY",
+      "widgetLayoutInfo": [
+        {
+          "widget_name": "OZONE OM GC count",
+          "description": "Count of total garbage collections and count of major type garbage collections of the JVM.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "jvm.JvmMetrics.GcCount._rate",
+              "metric_path": "metrics/jvm/gcCount._rate",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "jvm.JvmMetrics.GcCountConcurrentMarkSweep._rate",
+              "metric_path": "metrics/jvm/GcCountConcurrentMarkSweep._rate",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            }
+          ],
+          "values": [
+            {
+              "name": "GC total count",
+              "value": "${jvm.JvmMetrics.GcCount._rate}"
+            },
+            {
+              "name": "GC count of type major collection",
+              "value": "${jvm.JvmMetrics.GcCountConcurrentMarkSweep._rate}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1"
+          }
+        },
+        {
+          "widget_name": "OZONE OM GC time",
+          "description": "Total time taken by major type garbage collections in milliseconds.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "jvm.JvmMetrics.GcTimeMillisConcurrentMarkSweep._rate",
+              "metric_path": "metrics/jvm/GcTimeMillisConcurrentMarkSweep._rate",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            }
+          ],
+          "values": [
+            {
+              "name": "GC time in major collection",
+              "value": "${jvm.JvmMetrics.GcTimeMillisConcurrentMarkSweep._rate}"
+            }
+          ],
+          "properties": {
+            "display_unit": "ms",
+            "graph_type": "LINE",
+            "time_range": "1"
+          }
+        },
+        {
+          "widget_name": "OZONE OM  Connection Load",
+          "description": "Number of open RPC connections being managed by OM.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "rpc.rpc.NumOpenConnections",
+              "metric_path": "metrics/rpc/NumOpenConnections",
+              "category": "",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "rpc.rpc.RpcProcessingTimeNumOps",
+              "metric_path": "metrics/rpc/RpcProcessingTime_num_ops",
+              "category": "",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            }
+          ],
+          "values": [
+            {
+              "name": "Open Connections",
+              "value": "${rpc.rpc.NumOpenConnection}"
+            },
+            {
+              "name": "RpcProcessingTimeNumOps",
+              "value": "${rpc.rpc.RpcProcessingTimeNumOps}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1"
+          }
+        },
+        {
+          "widget_name": "OZONE OM Heap",
+          "description": "Heap memory committed and Heap memory used with respect to time.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "jvm.JvmMetrics.MemHeapCommittedM",
+              "metric_path": "metrics/jvm/memHeapCommittedM",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "jvm.JvmMetrics.MemHeapUsedM",
+              "metric_path": "metrics/jvm/memHeapUsedM",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            }
+          ],
+          "values": [
+            {
+              "name": "JVM heap committed",
+              "value": "${jvm.JvmMetrics.MemHeapCommittedM}"
+            },
+            {
+              "name": "JVM heap used",
+              "value": "${jvm.JvmMetrics.MemHeapUsedM}"
+            }
+          ],
+          "properties": {
+            "display_unit": "MB",
+            "graph_type": "LINE",
+            "time_range": "1"
+          }
+        },
+        {
+          "widget_name": "OZONE OM Host Load",
+          "description": "Percentage of CPU and Memory resources being consumed on OM host.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "cpu_system",
+              "metric_path": "metrics/cpu/cpu_system",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "cpu_user",
+              "metric_path": "metrics/cpu/cpu_user",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "cpu_nice",
+              "metric_path": "metrics/cpu/cpu_nice",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "cpu_idle",
+              "metric_path": "metrics/cpu/cpu_idle",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "cpu_wio",
+              "metric_path": "metrics/cpu/cpu_wio",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "mem_total",
+              "metric_path": "metrics/memory/mem_total",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "mem_free",
+              "metric_path": "metrics/memory/mem_free",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            }
+          ],
+          "values": [
+            {
+              "name": "CPU utilization",
+              "value": "${((cpu_system + cpu_user + cpu_nice)/(cpu_system + cpu_user + cpu_nice + cpu_idle + cpu_wio)) * 100}"
+            },
+            {
+              "name": "Memory utilization",
+              "value": "${((mem_total - mem_free)/mem_total) * 100}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "%"
+          }
+        },
+        {
+          "widget_name": "OZONE OM RPC",
+          "description": "Compares the average time spent for RPC request in a queue and RPC request being processed.",
+          "widget_type": "GRAPH",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "rpc.rpc.RpcQueueTimeAvgTime",
+              "metric_path": "metrics/rpc/RpcQueueTime_avg_time",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            },
+            {
+              "name": "rpc.rpc.RpcProcessingTimeAvgTime",
+              "metric_path": "metrics/rpc/RpcProcessingTime_avg_time",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            }
+          ],
+          "values": [
+            {
+              "name": "RPC Queue Wait time",
+              "value": "${rpc.rpc.RpcQueueTimeAvgTime}"
+            },
+            {
+              "name": "RPC Processing time",
+              "value": "${rpc.rpc.RpcProcessingTimeAvgTime}"
+            }
+          ],
+          "properties": {
+            "graph_type": "LINE",
+            "time_range": "1",
+            "display_unit": "ms"
+          }
+        },
+        {
+          "widget_name": "OpenContainers(Metics)",
+          "description": "OpenContainers.",
+          "widget_type": "NUMBER",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "default.SCMContainerMetrics.OpenContainers",
+              "metric_path": "metrics/default/SCMContainerMetrics/OpenContainers",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            }
+          ],
+          "values": [
+            {
+              "name": "OpenContainers",
+              "value": "${default.SCMContainerMetrics.OpenContainers}"
+            }
+          ],
+          "properties": {
+            "display_unit": ""
+          }
+        },
+        {
+          "widget_name": "OpenContainers(JMX)",
+          "description": "OpenContainers.",
+          "widget_type": "NUMBER",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "Hadoop:service=StorageContainerManager,name=SCMContainerMetrics.OpenContainers",
+              "metric_path": "metrics/default/SCMContainerMetrics/OpenContainers",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            }
+          ],
+          "values": [
+            {
+              "name": "OpenContainers",
+              "value": "${Hadoop:service=StorageContainerManager,name=SCMContainerMetrics.OpenContainers}"
+            }
+          ],
+          "properties": {
+            "display_unit": ""
+          }
+        },
+        {
+          "widget_name": "Piplines(Metrics)",
+          "description": "Piplines.",
+          "widget_type": "TEMPLATE",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "default.SCMPipelineMetrics.NumPipelineAllocated",
+              "metric_path": "metrics/default/SCMPipelineMetrics/NumPipelineAllocated",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            },
+            {
+              "name": "default.SCMPipelineMetrics.NumPipelineCreated",
+              "metric_path": "metrics/default/SCMPipelineMetrics/NumPipelineCreated",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            }
+          ],
+          "values": [
+            {
+              "name": "PipeLine",
+              "value": "${default.SCMPipelineMetrics.NumPipelineCreated}/${default.SCMPipelineMetrics.NumPipelineAllocated}"
+            }
+          ],
+          "properties": {
+            "display_unit": ""
+          }
+        },
+        {
+          "widget_name": "InServiceHealthyNodes(Metrics)",
+          "description": "InServiceHealthyNodes.",
+          "widget_type": "TEMPLATE",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "ozone.SCMNodeManager.InServiceHealthyNodes",
+              "metric_path": "metrics/ozone/SCMNodeManager/InServiceHealthyNodes",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            },
+            {
+              "name": "ozone.SCMNodeManager.InServiceDeadNodes",
+              "metric_path": "metrics/ozone/SCMNodeManager/InServiceDeadNodes",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            },
+            {
+              "name": "ozone.SCMNodeManager.InServiceHealthyReadonlyNodes",
+              "metric_path": "metrics/ozone/SCMNodeManager/InServiceHealthyReadonlyNodes",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            },
+            {
+              "name": "ozone.SCMNodeManager.InServiceStaleNodes",
+              "metric_path": "metrics/ozone/SCMNodeManager/InServiceStaleNodes",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            }
+          ],
+          "values": [
+            {
+              "name": "DataNodes",
+              "value": "${ozone.SCMNodeManager.InServiceHealthyNodes}/${(ozone.SCMNodeManager.InServiceHealthyNodes) + (ozone.SCMNodeManager.InServiceDeadNodes) + (ozone.SCMNodeManager.InServiceHealthyReadonlyNodes) + (ozone.SCMNodeManager.InServiceStaleNodes) }"
+            }
+          ],
+          "properties": {
+            "display_unit": ""
+          }
+        },
+        {
+          "widget_name": "InServiceHealthyNodes(JMX)",
+          "description": "InServiceHealthyNodes.",
+          "widget_type": "NUMBER",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "Hadoop:service=StorageContainerManager,name=SCMNodeMetrics.InServiceHealthyNodes",
+              "metric_path": "metrics/ozone/SCMNodeManager/InServiceHealthyNodes",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            }
+          ],
+          "values": [
+            {
+              "name": "OpenContainers",
+              "value": "${Hadoop:service=StorageContainerManager,name=SCMNodeMetrics.InServiceHealthyNodes}"
+            }
+          ],
+          "properties": {
+            "display_unit": ""
+          }
+        },
+        {
+          "widget_name": "OZONE Space Utilization",
+          "description": "Percentage of available space used in the OZONE.",
+          "widget_type": "GAUGE",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "ozone.SCMNodeManager.DiskRemaining",
+              "metric_path": "metrics/dfs/SCMNodeManager/DiskRemaining",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            },
+            {
+              "name": "ozone.SCMNodeManager.DiskCapacity",
+              "metric_path": "metrics/ozone/SCMNodeManager/DiskCapacity",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            }
+          ],
+          "values": [
+            {
+              "name": "OZONE Space Utilization",
+              "value": "${(ozone.SCMNodeManager.DiskCapacity - ozone.SCMNodeManager.DiskRemaining)/ozone.SCMNodeManager.DiskCapacity}"
+            }
+          ],
+          "properties": {
+            "warning_threshold": "0.75",
+            "error_threshold": "0.9"
+          }
+        },
+        {
+          "widget_name": "NumVolumes(Metrics)",
+          "description": "NumVolumes",
+          "widget_type": "NUMBER",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "dfs.OMMetrics.NumVolumes",
+              "metric_path": "metrics/dfs/OMMetrics/NumVolumes",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            }
+          ],
+          "values": [
+            {
+              "name": "Volumes",
+              "value": "${dfs.OMMetrics.NumVolumes}"
+            }
+          ],
+          "properties": {
+            "display_unit": ""
+          }
+        },
+        {
+          "widget_name": "NumBuckets(Metrics)",
+          "description": "NumBuckets",
+          "widget_type": "NUMBER",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "dfs.OMMetrics.NumBuckets",
+              "metric_path": "metrics/dfs/OMMetrics/NumBuckets",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            }
+          ],
+          "values": [
+            {
+              "name": "Volumes",
+              "value": "${dfs.OMMetrics.NumBuckets}"
+            }
+          ],
+          "properties": {
+            "display_unit": ""
+          }
+        },
+        {
+          "widget_name": "NumKeys(Metrics)",
+          "description": "NumKeys",
+          "widget_type": "NUMBER",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "dfs.OMMetrics.NumKeys",
+              "metric_path": "metrics/dfs/OMMetrics/NumKeys",
+              "service_name": "OZONE",
+              "component_name": "OZONE_OM"
+            }
+          ],
+          "values": [
+            {
+              "name": "Volumes",
+              "value": "${dfs.OMMetrics.NumKeys}"
+            }
+          ],
+          "properties": {
+            "display_unit": ""
+          }
+        },
+        {
+          "widget_name": "OZONE Capacity(JMX)",
+          "description": "Capacity in the OZONE.",
+          "widget_type": "TEMPLATE",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "ozone.SCMNodeManager.DiskUsed",
+              "metric_path": "Hadoop:service=StorageContainerManager,name=SCMNodeMetrics.DiskUsed",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            },
+            {
+              "name": "ozone.SCMNodeManager.DiskCapacity",
+              "metric_path": "Hadoop:service=StorageContainerManager,name=SCMNodeMetrics.DiskCapacity",
+              "service_name": "OZONE",
+              "component_name": "OZONE_SCM"
+            }
+          ],
+          "values": [
+            {
+              "name": "OZONE Capacity",
+              "value": "${Hadoop:service=StorageContainerManager,name=SCMNodeMetrics.DiskUsed}/${Hadoop:service=StorageContainerManager,name=SCMNodeMetrics.DiskCapacity}"
+            }
+          ],
+          "properties": {
+            "display_unit": "B"
+          }
+        }
+      ]
+    },
+    {
+      "layout_name": "default_ozone_heatmap",
+      "section_name": "OZONE_HEATMAPS",
+      "display_name": "OZONE Heatmaps",
+      "widgetLayoutInfo": [
+        {
+          "widget_name": "Ozone Chunk Bytes Read",
+          "default_section_name": "OZONE_HEATMAPS",
+          "description": "",
+          "widget_type": "HEATMAP",
+          "is_visible": true,
+          "metrics": [
+            {
+              "name": "dfs.StorageContainerMetrics.bytesReadChunk",
+              "metric_path": "metrics/dfs/StorageContainerMetrics/bytesReadChunk",
+              "service_name": "OZONE",
+              "component_name": "OZONE_DATANODE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Ozone Chunk Bytes Read",
+              "value": "${dfs.StorageContainerMetrics.bytesReadChunk}"
+            }
+          ],
+          "properties": {
+            "display_unit": "MB",
+            "max_limit": "1024"
+          }
+        },
+        {
+          "widget_name": "Ozone Chunk Bytes Written",
+          "description": "",
+          "widget_type": "HEATMAP",
+          "is_visible": false,
+          "metrics": [
+            {
+              "name": "dfs.StorageContainerMetrics.bytesWriteChunk",
+              "metric_path": "metrics/dfs/StorageContainerMetrics/bytesWriteChunk",
+              "service_name": "OZONE",
+              "component_name": "OZONE_DATANODE"
+            }
+          ],
+          "values": [
+            {
+              "name": "Ozone Chunk Bytes Written",
+              "value": "${ddfs.StorageContainerMetrics.bytesWriteChunk}"
+            }
+          ],
+          "properties": {
+            "display_unit": "MB",
+            "max_limit": "1024"
+          }
+        },
+        {
+          "widget_name": "DataNode Garbage Collection Time",
+          "description": "",
+          "widget_type": "HEATMAP",
+          "is_visible": false,
+          "metrics": [
+            {
+              "name": "Hadoop:service=HddsDatanode,name=JvmMetrics.GcTimeMillis",
+              "metric_path": "metrics/jvm/gcTimeMillis",
+              "service_name": "OZONE",
+              "component_name": "OZONE_DATANODE"
+            }
+          ],
+          "values": [
+            {
+              "name": "DataNode Garbage Collection Time",
+              "value": "${Hadoop:service=HddsDatanode,name=JvmMetrics.GcTimeMillis}"
+            }
+          ],
+          "properties": {
+            "display_unit": "ms",
+            "max_limit": "10000"
+          }
+        },
+        {
+          "widget_name": "DataNode JVM Heap Memory Used",
+          "description": "",
+          "widget_type": "HEATMAP",
+          "is_visible": false,
+          "metrics": [
+            {
+              "name": "Hadoop:service=HddsDatanode,name=JvmMetrics.MemHeapUsedM",
+              "metric_path": "metrics/jvm/memHeapUsedM",
+              "service_name": "OZONE",
+              "component_name": "OZONE_DATANODE"
+            }
+          ],
+          "values": [
+            {
+              "name": "DataNode JVM Heap Memory Used",
+              "value": "${Hadoop:service=HddsDatanode,name=JvmMetrics.MemHeapUsedM}"
+            }
+          ],
+          "properties": {
+            "display_unit": "MB",
+            "max_limit": "512"
+          }
+        },
+        {
+          "widget_name": "DataNode JVM Heap Memory Committed",
+          "description": "",
+          "widget_type": "HEATMAP",
+          "is_visible": false,
+          "metrics": [
+            {
+              "name": "Hadoop:service=HddsDatanode,name=JvmMetrics.MemHeapCommittedM",
+              "metric_path": "metrics/jvm/memHeapCommittedM",
+              "service_name": "OZONE",
+              "component_name": "OZONE_DATANODE"
+            }
+          ],
+          "values": [
+            {
+              "name": "DataNode JVM Heap Memory Committed",
+              "value": "${Hadoop:service=HddsDatanode,name=JvmMetrics.MemHeapCommittedM}"
+            }
+          ],
+          "properties": {
+            "display_unit": "MB",
+            "max_limit": "512"
+          }
+        }
+      ]
+    }
+  ]
+}

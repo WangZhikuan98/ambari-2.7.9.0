@@ -1,0 +1,33 @@
+{
+  "AlertDefinition": {
+    "service_name": "HDFS",
+    "component_name": "JOURNALNODE",
+    "enabled": true,
+    "interval": 2,
+    "label": "[CUSTOM] JournalNode Formatted",
+    "name": "journalnode_formatted",
+    "description": "Host-level alert that checks whether the JournalNode edits directory (hdfs-site/dfs.journalnode.edits.dir) is empty. Triggers CRITICAL if the directory is missing or empty, which usually means the JournalNode has not been initialized.",
+    "scope": "HOST",
+    "ignore_host": false,
+    "source": {
+      "type": "SCRIPT",
+      "path": "HDP/3.0/services/HDFS/package/alerts/alert_journalnode_formatted.py"
+    }
+  }
+}
+
+
+
+# 假设 json 已拷到 Server 的 /tmp
+cd /tmp
+curl -u admin:密码 -H 'X-Requested-By: ambari' -X POST \
+  -d @alert_definition.json \
+  http://localhost:8080/api/v1/clusters/<cluster_name>/alert_definitions
+
+
+  /var/lib/ambari-server/resources/stacks/HDP/3.0/services/HDFS/package/alerts/alert_journalnode_formatted.py
+
+
+  sudo kdb5_ldap_util -D "uid=ldapadmin,ou=People,dc=cdudz2026,dc=com" 
+  stashsrvpw -f /etc/krb5.ldap \
+  "cn=root,dc=cdudz2026,dc=com"

@@ -1,0 +1,600 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+<!--
+   Licensed to the Apache Software Foundation (ASF) under one or more
+   contributor license agreements.  See the NOTICE file distributed with
+   this work for additional information regarding copyright ownership.
+   The ASF licenses this file to You under the Apache License, Version 2.0
+   (the "License"); you may not use this file except in compliance with
+   the License.  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<!-- Put site-specific property overrides in this file. -->
+<configuration xmlns:xi="http://www.w3.org/2001/XInclude" supports_final="true">
+  <!-- ResourceManager -->
+  <property>
+    <name>ozone.om.address</name>
+    <value>0.0.0.0:9862</value>
+    <description>The address of the Ozone OM service. This allows clients to discover
+      the address of the OM.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.scm.names</name>
+    <value>localhost</value>
+    <description>The value of this property is a set of DNS | DNS:PORT | IP
+      Address | IP:PORT. Written as a comma separated string. e.g. scm1,
+      scm2:8020, 7.7.7.7:7777.
+      This property allows datanodes to discover where SCM is, so that
+      datanodes can send heartbeat to SCM. </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.scm.client.address</name>
+    <value>localhost:9860</value>
+    <description> The address of the Ozone SCM client service. This is a required setting.
+      It is a string in the host:port format. The port number is optional
+      and defaults to 9860. </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.metadata.dirs</name>
+    <display-name>Ozone Default storage directories</display-name>
+    <value>/ozone/meta</value>
+    <description>  This setting is the fallback location for SCM, OM, Recon and DataNodes
+      to store their metadata. This setting may be used only in test/PoC
+      clusters to simplify configuration.
+
+      For production clusters or any time you care about performance, it is
+      recommended that ozone.om.db.dirs, ozone.scm.db.dirs and
+      dfs.container.ratis.datanode.storage.dir be configured separately. </description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>ozone.om.ratis.enable</name>
+    <display-name>ozone.om.ratis.enable</display-name>
+    <value>false</value>
+    <description>Property to enable or disable Ratis server on OM.
+    Please note - this is a temporary property to disable OM Ratis server.</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>ozone.om.ratis.storage.dir</name>
+    <display-name>OM's Ratis metadata directory</display-name>
+    <value>/ozone/om/ratis/storage</value>
+    <description> This directory is used for storing OM's Ratis metadata like
+      logs. If this is not set then default metadata dirs is used. A warning
+      will be logged if this not set. Ideally, this should be mapped to as
+      fast disk like an SSD.
+      If undefined, OM ratis storage dir will fallback to ozone.metadata.dirs.
+      This fallback approach is not recommended for production environments.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+
+  <property>
+    <name>ozone.om.db.dirs</name>
+    <display-name>OzoneManager metadata directories</display-name>
+    <value>/ozone/om/db/</value>
+    <description> Directory where the OzoneManager stores its metadata. This should
+      be specified as a single directory. If the directory does not
+      exist then the OM will attempt to create it.
+
+      If undefined, then the OM will log a warning and fallback to
+      ozone.metadata.dirs. This fallback approach is not recommended for
+      production environments.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>ozone.om.ratis.storage.dir</name>
+    <display-name>OM's Ratis metadata directory</display-name>
+    <value>/ozone/om/ratis/storage</value>
+    <description> This directory is used for storing OM's Ratis metadata like
+      logs. If this is not set then default metadata dirs is used. A warning
+      will be logged if this not set. Ideally, this should be mapped to a
+      fast disk like an SSD.
+      If undefined, OM ratis storage dir will fallback to ozone.metadata.dirs.
+      This fallback approach is not recommended for production environments.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>ozone.om.ratis.snapshot.dir</name>
+    <display-name>OM snapshot dir</display-name>
+    <value>/ozone/om/ratis/snapshot</value>
+    <description> This directory is used for storing OM's snapshot
+      related files like the ratisSnapshotIndex and DB checkpoint from leader
+      OM.
+      If undefined, OM snapshot dir will fallback to ozone.metadata.dirs.
+      This fallback approach is not recommended for production environments.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>ozone.scm.db.dirs</name>
+    <display-name>StorageContainerManager metadata directories</display-name>
+    <value>/ozone/scm/db</value>
+    <description> Directory where the StorageContainerManager stores its metadata.
+      This should be specified as a single directory. If the directory
+      does not exist then the SCM will attempt to create it.
+
+      If undefined, then the SCM will log a warning and fallback to
+      ozone.metadata.dirs. This fallback approach is not recommended for
+      production environments.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>ozone.scm.datanode.id.dir</name>
+    <display-name>Datanode ID directory</display-name>
+    <value>/ozone/datanode/scm/</value>
+    <description> The path that datanodes will use to store the datanode ID.
+      If this value is not set, then datanode ID is created under the
+      metadata directory.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+
+
+  <property>
+    <name>dfs.container.ratis.datanode.storage.dir</name>
+    <display-name>Datanode container ratis directory</display-name>
+    <value>/ozone/datanode/container/ratis</value>
+    <description> This directory is used for storing Ratis metadata like logs. If
+      this is not set then default metadata dirs is used. A warning will be logged if
+      this not set. Ideally, this should be mapped to a fast disk like an SSD.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>hdds.datanode.dir</name>
+    <display-name>hdds.datanode.dir</display-name>
+    <value>/ozone/disk1</value>
+    <description> Determines where on the local filesystem HDDS data will be
+      stored. Defaults to dfs.datanode.data.dir if not specified.
+      The directories should be tagged with corresponding storage types
+      ([SSD]/[DISK]/[ARCHIVE]/[RAM_DISK]) for storage policies. The default
+      storage type will be DISK if the directory does not have a storage type
+      tagged explicitly.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+
+  <property>
+    <name>ozone.recon.db.dir</name>
+    <display-name>ozone.recon.db.dir</display-name>
+    <value>/ozone/recon/db</value>
+    <description> Directory where the Recon Server stores its metadata. This should
+      be specified as a single directory. If the directory does not
+      exist then the Recon will attempt to create it.
+      If undefined, then the Recon will log a warning and fallback to
+      ozone.metadata.dirs. This fallback approach is not recommended for
+      production environments.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+  <property>
+    <name>ozone.recon.om.db.dir</name>
+    <display-name>ozone.recon.om.db.dir</display-name>
+    <value>/ozone/recon/om/db</value>
+    <description>  Directory where the Recon Server stores its OM snapshot DB. This should
+    be specified as a single directory. If the directory does not
+    exist then the Recon will attempt to create it.
+    If undefined, then the Recon will log a warning and fallback to
+    ozone.metadata.dirs. This fallback approach is not recommended for
+    production environments.</description>
+    <value-attributes>
+      <type>directories</type>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+
+
+
+  <property>
+    <name>ozone.scm.http-address</name>
+    <display-name>ozone.scm.http-address</display-name>
+    <value>localhost:9876</value>
+    <description> The address and the base port where the SCM web ui will listen on.
+      If the port is 0 then the server will start on a free port.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.scm.https-address</name>
+    <display-name>ozone.scm.https-address</display-name>
+    <value>0.0.0.0:9877</value>
+    <description> The address and the base port where the SCM web UI will listen
+      on using HTTPS.
+      If the port is 0 then the server will start on a free port.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.scm.datanode.address</name>
+    <display-name>ozone.scm.datanode.address</display-name>
+    <value>localhost:9861</value>
+    <description> The address and the base port where the SCM web ui will listen on.
+      If the port is 0 then the server will start on a free port.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.om.http-address</name>
+    <display-name>ozone.om.http-address</display-name>
+    <value>0.0.0.0:9874</value>
+    <description> The address and the base port where the OM web UI will listen on.
+      If the port is 0, then the server will start on a free port. However, it
+      is best to specify a well-known port, so it is easy to connect and see
+      the OM management UI.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.om.https-address</name>
+    <display-name>ozone.om.https-address</display-name>
+    <value>0.0.0.0:9875</value>
+    <description> The address and the base port where the OM web UI will listen
+      on using HTTPS.
+      If the port is 0 then the server will start on a free port.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.recon.http-address</name>
+    <display-name>ozone.recon.http-address</display-name>
+    <value>0.0.0.0:9888</value>
+    <description> The address and the base port where the Recon web UI will listen on.
+      If the port is 0, then the server will start on a free port. However, it
+      is best to specify a well-known port, so it is easy to connect and see
+      the Recon management UI.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.recon.https-address</name>
+    <display-name>ozone.recon.https-address</display-name>
+    <value>0.0.0.0:9889</value>
+    <description> The address and the base port where the Recon web UI will listen
+      on using HTTPS. If the port is 0 then the server will start on a free
+      port.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>hdds.datanode.http-address</name>
+    <display-name>hdds.datanode.http-address</display-name>
+    <value>0.0.0.0:9882</value>
+    <description> The address and the base port where the Datanode web ui will listen on.
+      If the port is 0 then the server will start on a free port.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>hdds.datanode.https-address</name>
+    <display-name>hdds.datanode.https-address</display-name>
+    <value>0.0.0.0:9883</value>
+    <description> The address and the base port where the Datanode web UI will listen
+      on using HTTPS.
+      If the port is 0 then the server will start on a free port.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>hdds.datanode.http-bind-host</name>
+    <display-name>hdds.datanode.http-bind-host</display-name>
+    <value>0.0.0.0</value>
+    <description> The actual address the Datanode web server will bind to. If this
+      optional address is set, it overrides only the hostname portion of
+      hdds.datanode.http-address.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.http.policy</name>
+    <display-name>ozone.http.policy</display-name>
+    <value>HTTP_ONLY</value>
+    <description> Decide if HTTPS(SSL) is supported on Ozone
+      This configures the HTTP endpoint for Ozone daemons:
+      The following values are supported:
+      - HTTP_ONLY : Service is provided only on http
+      - HTTPS_ONLY : Service is provided only on https
+      - HTTP_AND_HTTPS : Service is provided both on http and https.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.acl.enabled</name>
+    <value>false</value>
+    <description>Key to enable/disable ozone acls.</description>
+    <display-name>ozone.acl.enabled</display-name>
+    <value-attributes>
+      <type>value-list</type>
+      <entries>
+        <entry>
+          <value>true</value>
+          <label>On</label>
+        </entry>
+        <entry>
+          <value>false</value>
+          <label>Off</label>
+        </entry>
+      </entries>
+      <selection-cardinality>1</selection-cardinality>
+    </value-attributes>
+    <depends-on>
+      <property>
+        <type>ranger-ozone-plugin-properties</type>
+        <name>ranger-ozone-plugin-enabled</name>
+      </property>
+    </depends-on>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.acl.authorizer.class</name>
+    <value>org.apache.hadoop.ozone.security.acl.OzoneAccessAuthorizer</value>
+    <description>Acl authorizer for Ozone.
+    </description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <depends-on>
+      <property>
+        <type>ozone-site</type>
+        <name>ozone.acl.enabled</name>
+      </property>
+      <property>
+        <type>ranger-ozone-plugin-properties</type>
+        <name>ranger-ozone-plugin-enabled</name>
+      </property>
+    </depends-on>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>hdds.scm.kerberos.principal</name>
+    <value>ozone_scm/_HOST@${realm}</value>
+    <description>
+      The SCM service principal. e.g. scm/_HOST@REALM.COM
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>hdds.scm.kerberos.keytab.file</name>
+    <value>${keytab_dir}/ozone_scm.service.keytab</value>
+    <description>
+      The keytab file used by SCM daemon to login as its service principal.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>hdds.scm.http.auth.kerberos.principal</name>
+    <value>HTTP/_HOST@REALM</value>
+    <description>
+      SCM http server service principal if SPNEGO is enabled for SCM http server.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>hdds.scm.http.auth.kerberos.keytab</name>
+    <value>/etc/security/keytabs/HTTP.keytab</value>
+    <description>
+      The keytab file used by SCM http server to login as its service
+      principal if SPNEGO is enabled for SCM http server.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.om.kerberos.principal</name>
+    <value>ozone_om/_HOST@${realm}</value>
+    <description>
+      The OzoneManager service principal. Ex om/_HOST@REALM.COM
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.om.kerberos.keytab.file</name>
+    <value>${keytab_dir}/ozone_om.service.keytab</value>
+    <description>
+      The keytab file used by OzoneManager daemon to login as its
+      service principal. The principal name is configured with
+      ozone.om.kerberos.principal.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.om.http.auth.kerberos.principal</name>
+    <value>HTTP/_HOST@REALM</value>
+    <description>
+      Ozone Manager http server service principal if SPNEGO is enabled for om http server.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.om.http.auth.kerberos.keytab</name>
+    <value>/etc/security/keytabs/HTTP.keytab</value>
+    <description>
+      The keytab file used by OM http server to login as its service
+      principal if SPNEGO is enabled for om http server.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.security.enabled</name>
+    <value>false</value>
+    <description>
+      True if security is enabled for ozone. When this property is
+     true, hadoop.security.authentication should be Kerberos.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+
+  <property>
+    <name>ozone.s3g.http.enabled</name>
+    <display-name>ozone.s3g.http.enabled</display-name>
+    <value>true</value>
+    <description> The boolean which enables the Ozone S3Gateway server.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.s3g.domain.name</name>
+    <value/>
+    <description>List of Ozone S3Gateway domain names. If multiple
+      domain names to be provided, they should be a "," separated.
+      This parameter is only required when virtual host style pattern is
+      followed.</description>
+    <value-attributes>
+      <empty-value-valid>true</empty-value-valid>
+    </value-attributes>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.s3g.http-address</name>
+    <display-name>ozone.s3g.http-address</display-name>
+    <value>0.0.0.0:9878</value>
+    <description> The address and the base port where the Ozone S3Gateway
+      Server will listen on.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.s3g.https-address</name>
+    <display-name>ozone.s3g.https-address</display-name>
+    <value>0.0.0.0:9879</value>
+    <description> Ozone S3Gateway serverHTTPS server address and port.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.s3g.volume.name</name>
+    <display-name>ozone.s3g.volume.name</display-name>
+    <value>s3v</value>
+    <description> The volume name to access through the s3gateway.</description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.s3g.http.auth.kerberos.principal</name>
+    <value>HTTP/_HOST@REALM</value>
+    <description>
+      The server principal used by Ozone S3Gateway server. This is
+      typically set to
+      HTTP/_HOST@REALM.TLD The SPNEGO server principal begins with the prefix
+      HTTP/ by convention.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.s3g.http.auth.kerberos.keytab</name>
+    <value>/etc/security/keytabs/HTTP.keytab</value>
+    <description>
+      The keytab file used by the S3Gateway server to login as its
+      service principal.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  
+  <property>
+    <name>ozone.om.handler.count.key</name>
+    <value>100</value>
+    <description>
+      The number of RPC handler threads for OM service endpoints.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+  <property>
+    <name>ozone.scm.handler.count.key</name>
+    <value>100</value>
+    <description>
+      The number of RPC handler threads for each SCM service
+      endpoint.
+
+      The default is appropriate for small clusters (tens of nodes).
+
+      Set a value that is appropriate for the cluster size. Generally, HDFS
+      recommends RPC handler count is set to 20 * log2(Cluster Size) with an
+      upper limit of 200. However, SCM will not have the same amount of
+      traffic as Namenode, so a value much smaller than that will work well too.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+
+  <property>
+    <name>dfs.container.ratis.num.write.chunk.threads.per.volume</name>
+    <value>10</value>
+    <description>
+      Maximum number of threads in the thread pool that Datanode
+      will use for writing replicated chunks.
+      This is a per configured locations!
+      (10 thread per disk by default).  
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+
+  <property>
+    <name>ozone.block.deleting.container.limit.per.interval</name>
+    <value>10</value>
+    <description>
+      A maximum number of containers to be scanned by block deleting
+      service per
+      time interval. The block deleting service spawns a thread to handle block
+      deletions in a container. This property is used to throttle the number of
+      threads spawned for block deletions.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ozone.block.deleting.limit.per.task</name>
+    <value>1000</value>
+    <description>
+      A maximum number of blocks to be deleted by block deleting
+      service per
+      time interval. This property is used to throttle the actual number of
+      block deletions on a data node per container.
+    </description>
+    <on-ambari-upgrade add="false"/>
+  </property>
+
+
+</configuration>

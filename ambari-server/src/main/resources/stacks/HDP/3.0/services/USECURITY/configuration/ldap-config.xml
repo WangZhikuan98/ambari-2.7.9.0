@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+  <property>
+    <name>domain</name>
+    <display-name>domain</display-name>
+    <description>LDAP域名(用于构建基础DN)</description>
+    <value>rdmt2.com</value>
+    <required>true</required>
+  </property>
+
+  <property>
+    <name>admin_password</name>
+    <display-name>Ldapadmin password</display-name>
+    <description>LDAP管理员密码(建议使用复杂密码)</description>
+    <value></value>
+    <value-attributes>
+      <type>password</type>
+    </value-attributes>
+    <required>true</required>
+    <sensitive>true</sensitive>
+  </property>
+
+  <property>
+    <name>rootpassword</name>
+    <display-name>cn=root password</display-name>
+    <description>root密码(建议使用复杂密码)</description>
+    <value></value>
+    <value-attributes>
+      <type>password</type>
+    </value-attributes>
+    <required>true</required>
+    <sensitive>true</sensitive>
+  </property>
+</configuration>

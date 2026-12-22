@@ -1,0 +1,172 @@
+<?xml version="1.0"?>
+<!--
+   Licensed to the Apache Software Foundation (ASF) under one or more
+   contributor license agreements.  See the NOTICE file distributed with
+   this work for additional information regarding copyright ownership.
+   The ASF licenses this file to You under the Apache License, Version 2.0
+   (the "License"); you may not use this file except in compliance with
+   the License.  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<metainfo>
+    <schemaVersion>2.0</schemaVersion>
+    <services>
+        <service>
+            <name>SEATUNNEL</name>
+            <displayName>Seatunnel</displayName>
+            <comment>SeaTunnel is a very easy-to-use ultra-high-performance distributed data integration platform that supports real-time synchronization of massive data.This service is &lt;b&gt;Technical Preview&lt;/b&gt;.</comment>
+            <version>2.3.8</version>
+            <components>
+                <component>
+                    <name>SEATUNNEL_MASTER</name>
+                    <displayName>SeaTunnel Master</displayName>
+                    <category>MASTER</category>
+                    <cardinality>1+</cardinality>
+                    <versionAdvertised>true</versionAdvertised>
+                    <rollingRestartSupported>true</rollingRestartSupported>
+                    <commandScript>
+                        <script>scripts/seatunnel_master.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1800</timeout>
+                    </commandScript>
+                    <dependencies>
+                        <dependency>
+                            <name>HDFS/HDFS_CLIENT</name>
+                            <scope>host</scope>
+                            <auto-deploy>
+                                <enabled>true</enabled>
+                            </auto-deploy>
+                        </dependency>
+                    </dependencies>
+                </component>
+				<component>
+                    <name>SEATUNNEL_WORKER</name>
+                    <displayName>SeaTunnel Worker</displayName>
+                    <category>SLAVE</category>
+                    <cardinality>1+</cardinality>
+                    <versionAdvertised>true</versionAdvertised>
+                    <rollingRestartSupported>true</rollingRestartSupported>
+                    <commandScript>
+                        <script>scripts/seatunnel_worker.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1800</timeout>
+                    </commandScript>
+                    <dependencies>
+                        <dependency>
+                            <name>HDFS/HDFS_CLIENT</name>
+                            <scope>host</scope>
+                            <auto-deploy>
+                                <enabled>true</enabled>
+                            </auto-deploy>
+                        </dependency>
+                    </dependencies>
+                </component>
+                <!-- <component>
+                    <name>SEATUNNEL_WEB</name>
+                    <displayName>SeaTunnel Web</displayName>
+                    <category>MASTER</category>
+                    <cardinality>1+</cardinality>
+                    <versionAdvertised>true</versionAdvertised>
+                    <rollingRestartSupported>true</rollingRestartSupported>
+                    <commandScript>
+                        <script>scripts/seatunnel_web.py</script>
+                        <scriptType>PYTHON</scriptType>
+                        <timeout>1800</timeout>
+                    </commandScript>
+                </component> -->
+                <component>
+                    <name>SEATUNNEL_CLIENT</name>
+                    <displayName>SeaTunnel Client</displayName>
+                    <category>CLIENT</category>
+                    <cardinality>1+</cardinality>
+                    <versionAdvertised>true</versionAdvertised>
+                    <commandScript>
+                        <script>scripts/seatunnel_client.py</script>
+                        <scriptType>PYTHON</scriptType>
+                    </commandScript>
+                    <configFiles>
+                        <configFile>
+                            <type>env</type>
+                            <fileName>hazelcast-client.yaml</fileName>
+                            <dictionaryName>seatunnel-hazelcast-client</dictionaryName>
+                        </configFile>
+                        <configFile>
+                            <type>env</type>
+                            <fileName>jvm_client_options</fileName>
+                            <dictionaryName>hbase-env</dictionaryName>
+                        </configFile>
+                        <configFile>
+                            <type>env</type>
+                            <fileName>log4j2_client.properties</fileName>
+                            <dictionaryName>seatunnel-log4j2_client</dictionaryName>
+                        </configFile>
+                        <configFile>
+                            <type>env</type>
+                            <fileName>seatunnel-env.sh</fileName>
+                            <dictionaryName>seatunnel-env</dictionaryName>
+                        </configFile>
+                    </configFiles>
+                    <dependencies>
+                        <dependency>
+                            <name>HDFS/HDFS_CLIENT</name>
+                            <scope>host</scope>
+                            <auto-deploy>
+                                <enabled>true</enabled>
+                            </auto-deploy>
+                        </dependency>
+                    </dependencies>
+                </component>
+            </components>
+
+            <requiredServices>
+                <service>HDFS</service>
+            </requiredServices>
+
+            <osSpecifics>
+                <osSpecific>
+                    <osFamily>any</osFamily>
+                    <packages>
+                        <package>
+                            <name>seatunnel_${stack_version}</name>
+                        </package>
+                        <package>
+                            <name>seatunnel_${stack_version}-web</name>
+                        </package>
+                    </packages>
+                </osSpecific>
+            </osSpecifics>
+
+            <configuration-dependencies>
+			    <config-type>seatunnel-hazelcast-master</config-type>
+			    <config-type>seatunnel-hazelcast-worker</config-type>
+                <config-type>seatunnel-hazelcast-client</config-type>
+				<config-type>seatunnel-jvm_master_options</config-type>
+                <config-type>seatunnel-jvm_client_options</config-type>
+                <config-type>seatunnel-jvm_options</config-type>
+                <config-type>seatunnel-log4j2</config-type>
+                <config-type>seatunnel-log4j2_client</config-type>
+                <config-type>seatunnel-plugin_config</config-type>
+                <config-type>seatunnel-env</config-type>
+                <config-type>seatunnel-seatunnel</config-type>
+                <config-type>seatunnel-web-application</config-type>
+                <config-type>plugin-mapping-properties</config-type>
+            </configuration-dependencies>
+            <restartRequiredAfterChange>true</restartRequiredAfterChange>
+
+      <!-- <quickLinksConfigurations>
+        <quickLinksConfiguration>
+            <fileName>quicklinks.json</fileName>
+            <default>true</default>
+        </quickLinksConfiguration>
+      </quickLinksConfigurations> -->
+      
+        </service>
+    </services>
+</metainfo>

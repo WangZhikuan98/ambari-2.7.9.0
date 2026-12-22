@@ -1,0 +1,33 @@
+
+
+第一台机器执行
+./ozone scm --init
+./ozone --daemon start scm
+
+其余机器执行
+./ozone scm --bootstrap
+./ozone --daemon start scm
+
+
+每个机器都执行
+./ozone om --init
+
+./ozone --daemon start om
+
+
+./ozone --daemon start datanode
+
+
+./ozone --daemon stop om
+
+
+./ozone --daemon stop scm
+
+
+./ozone --daemon stop datanode
+
+
+./ozone --daemon start recon
+
+
+

@@ -1,0 +1,35 @@
+CREATE CATALOG hive_catalog WITH (
+  'type' = 'hive',
+  'hive-conf-dir' = '/etc/hive/conf/'
+);
+
+CREATE CATALOG iceberg_hive_catalog WITH (
+  'type'='iceberg',
+  'catalog-type'='hive',
+  'hive-conf-dir' = '/etc/hive/conf',
+  'uri'='{{hive_metastore_uris}}',
+  'clients'='5',
+  'property-version'='1',
+  'warehouse'='{{hive_metastore_warehouse_dir_hdfs}}/tablespace/managed/hive'
+);
+
+CREATE CATALOG iceberg_hadoop_catalog WITH (
+  'type'='iceberg',
+  'catalog-type'='hadoop',  
+  'property-version'='1',
+  'warehouse'='{{hive_metastore_warehouse_dir_hdfs}}/tablespace/managed/hive'
+);
+
+CREATE CATALOG paimon_hive_catalog WITH (
+  'type' = 'paimon',
+  'metastore' = 'hive',
+  'uri' = '{{hive_metastore_uris}}',
+  'hive-conf-dir' = '/etc/hive/conf',
+  'warehouse' = '{{hive_metastore_warehouse_dir_hdfs}}/tablespace/managed/hive'
+);
+
+CREATE CATALOG paimon_hadoop_catalog WITH (
+    'type'='paimon',
+    'warehouse'='{{hive_metastore_warehouse_dir_hdfs}}/tablespace/managed/hive'
+);
+

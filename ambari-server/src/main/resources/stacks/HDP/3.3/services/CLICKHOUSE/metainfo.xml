@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<metainfo>
+  <schemaVersion>2.0</schemaVersion>
+  <services>
+    <service>
+      <name>CLICKHOUSE</name>
+      <displayName>Clickhouse</displayName>
+      <comment>open source distributed column-oriented DBMS.</comment>
+      <version>24.3.1</version>
+      <components>
+        <component>
+          <name>CLICKHOUSE_SERVER</name>
+          <displayName>Clickhouse Server</displayName>
+          <category>MASTER</category>
+          <cardinality>1</cardinality>
+          <versionAdvertised>true</versionAdvertised>
+          <rollingRestartSupported>true</rollingRestartSupported>
+          <commandScript>
+            <script>scripts/clickhouse_server.py</script>
+            <scriptType>PYTHON</scriptType>
+            <timeout>1200</timeout>
+          </commandScript>
+        </component>
+      </components>
+
+      <configuration-dependencies>
+        <config-type>clickhouse-env</config-type>
+      </configuration-dependencies>
+	  
+      <osSpecifics>
+        <osSpecific>
+          <osFamily>any</osFamily>
+          <packages>
+            <package>
+              <name>clickhouse_3_3_2_0_001</name>
+            </package>
+          </packages>
+        </osSpecific>
+      </osSpecifics>
+
+    </service>
+  </services>
+</metainfo>

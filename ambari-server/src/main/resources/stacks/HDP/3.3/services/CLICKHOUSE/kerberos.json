@@ -1,0 +1,43 @@
+{
+  "services": [
+    {
+      "name": "CLICKHOUSE",
+      "identities": [
+      ],
+      "configurations": [
+        {
+            "clickhouse-env": {
+                "sasl_kerberos_keytab": "/app/${clickhouse-env/clickhouse_user}/${clickhouse-env/clickhouse_user}.keytab",
+                "sasl_kerberos_principal": "${clickhouse-env/clickhouse_user}@${realm}"
+            }
+        }
+      ],
+      "components": [
+        {
+          "name": "CLICKHOUSE_SERVER",
+          "identities": [
+            {
+              "name": "clickhouse_server",
+              "principal": {
+                "value": "${clickhouse-env/clickhouse_user}@${realm}",
+                "type" : "service" ,
+                "local_username": "${clickhouse-env/clickhouse_user}"
+              },
+              "keytab": {
+                "file": "/app/${clickhouse-env/clickhouse_user}/${clickhouse-env/clickhouse_user}.keytab",
+                "owner": {
+                  "name": "${clickhouse-env/clickhouse_user}",
+                  "access": "r"
+                },
+                "group": {
+                  "name": "${clickhouse-env/clickhouse_user}",
+                  "access": "r"
+                }
+              }
+            }      
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "general_deps" : {
+    "_comment" : "dependencies for fsimage",
+    "FSIMAGE_SERVER-START" : ["CLICKHOUSE_SERVER-START","KAFKA_BROKER-START"],
+    "HDFS2S3-START" : ["FSIMAGE_SERVER-START"]
+  }
+}

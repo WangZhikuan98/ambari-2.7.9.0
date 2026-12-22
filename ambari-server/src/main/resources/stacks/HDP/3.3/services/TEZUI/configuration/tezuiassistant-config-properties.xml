@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="configuration.xsl"?>
+
+<!--
+/**
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+-->
+<configuration>
+
+
+  <property>
+    <name>content</name>
+    <description>TezAsssitant Configure File</description>
+    <value>
+#yarn timeline server,hostname only,ip disallowed
+#yarn.ats.url=http://datanode01:8188/
+yarn.ats.url=http://{{yarn_timeline_service_webapp_address}}/
+
+#yarn resource manager server,hostname only,ip disallowed
+#yarn.rm.url=http://datanode01:8088/
+yarn.rm.url=http://{{yarn_resourcemanager_webapp_address}}/
+
+#enabale Kerberos
+kerberos.enable={{security_enabled}}
+#suggest use yarn principal
+kerberos.principal={{tezui_principal}}
+#suggest use yarn keytab
+#kerberos.keytab=/etc/security/keytabs/yarn.service.keytab
+kerberos.keytab={{tezui_keytab}}
+#krb5.conf, use default
+kerberos.krb5conf=/etc/krb5.conf
+#print kerberos debug log
+kerberos.debug=false
+
+#ignore default value
+user.name=yarn
+
+#Tezui administrator users can have multiple,using, and splitting
+user.admin=yarn,hdfs
+
+#If true, automatically add submit user and requestuser. If there are any issues during testing,it can be set to false for verification
+user.permission.page.check=true
+
+#Login method, currently supports two methods: simple and ldap
+#Simple: with the same username and password, can pass verification. It is recommended to use it for testing
+#Ldap: using the username and password configured in ldap for verification,recommended for production use
+user.login.type=simple
+# ldap address
+user.login.ldap.url=ldap://datanode01:1389/
+# The matching string for the ldap username, ${username} will be replaced with the login username at runtime
+user.login.ldap.userNameRegx=cn=${username},dc=example,dc=org
+
+#If set to true, some RM pages can be configured as knox links
+proxy.knox.enable={{knox_proxy_enable}}
+#knox url
+proxy.knox.url=https://{{knox_host}}:{{knox_port}}/gateway/default/
+
+    </value>
+    <value-attributes>
+      <type>content</type>
+      <show-property-name>false</show-property-name>
+    </value-attributes>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>

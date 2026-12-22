@@ -1,0 +1,40 @@
+{
+  "services": [
+    {
+      "name": "TEZUI",
+      "identities": [
+        {
+          "name": "/spnego"
+        }
+      ],
+      "components": [
+        {
+          "name": "TEZUI_SERVER",
+          "identities": [
+            {
+              "name": "yarn tezui",
+              "principal": {
+                "value": "yarn@${realm}",
+                "type": "user",
+                "local_username": "${yarn-env/yarn_user}",
+				"configuration": "tezui-env/tezui_principal"
+              },
+              "keytab": {
+                "file": "${keytab_dir}/yarn.tezui.keytab",
+                "owner": {
+                  "name": "${tezui-env/tezui_user}",
+                  "access": "r"
+                },
+                "group": {
+                  "name": "${cluster-env/user_group}",
+                  "access": ""
+                },
+				"configuration": "tezui-env/tezui_keytab"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

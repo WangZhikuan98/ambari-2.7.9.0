@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one or more
+  contributor license agreements.  See the NOTICE file distributed with
+  this work for additional information regarding copyright ownership.
+  The ASF licenses this file to You under the Apache License, Version 2.0
+  (the "License"); you may not use this file except in compliance with
+  the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<configuration supports_final="true">
+  <property>
+    <name>ranger.authentication.allow.trustedproxy</name>
+    <value>false</value>
+    <value-attributes>
+      <overridable>false</overridable>
+      <type>boolean</type>
+    </value-attributes>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ranger.audit.solr.bootstrap.enabled</name>
+    <description>Enable Ranger Audit Solr Bootstrap. Keep this config disable for Ambari based installation.</description>
+    <value>false</value>
+    <value-attributes>
+      <overridable>false</overridable>
+      <type>boolean</type>
+    </value-attributes>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ranger.admin.cookie.name</name>
+    <description>RANGERADMINSESSIONID</description>
+    <value>false</value>
+    <on-ambari-upgrade add="false"/>
+  </property>
+  <property>
+    <name>ranger.plugins.ozone.serviceuser</name>
+    <value>ozone</value>
+    <depends-on>
+      <property>
+        <type>ozone-env</type>
+        <name>ozone_user</name>
+      </property>
+    </depends-on>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ranger.plugins.kudu.serviceuser</name>
+    <value>ozone</value>
+    <depends-on>
+      <property>
+        <type>kudu-env</type>
+        <name>kudu_user</name>
+      </property>
+    </depends-on>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ranger.plugins.spark3.serviceuser</name>
+    <value>spark</value>
+    <depends-on>
+      <property>
+        <type>spark3-env</type>
+        <name>spark_user</name>
+      </property>
+    </depends-on>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ranger.plugins.doris.serviceuser</name>
+    <value>doris</value>
+    <depends-on>
+      <property>
+        <type>doris-env</type>
+        <name>doris_user</name>
+      </property>
+    </depends-on>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ranger.plugins.trino.serviceuser</name>
+    <value>trino</value>
+    <depends-on>
+      <property>
+        <type>trino-env</type>
+        <name>trino_user</name>
+      </property>
+    </depends-on>
+    <on-ambari-upgrade add="true"/>
+  </property>
+  <property>
+    <name>ranger.admin.login.autolock.enabled</name>
+    <value>false</value>
+    <description>Enable Ranger Admin Portal Account Locking</description>
+    <on-ambari-upgrade add="true"/>
+  </property>
+</configuration>
